@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Booknest</title>
+<link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+
+<!-- App Container -->
+<div id="app">
+    <div id="message-box"></div> <!-- Message box -->
+    <h1>WELCOME TO DIGITAL BOOKNEST</h1>
+</div>
+
+<script>
+const app = document.getElementById('app');
+
+// Show login form after 3 seconds
+setTimeout(() => {
+    showLogin();
+}, 3000);
+
+// Show message in the message box
+function showMessage(message, type) {
+    const msgBox = document.getElementById('message-box');
+    msgBox.innerText = message;
+    msgBox.className = type; // 'success' or 'error'
+    msgBox.style.display = 'block';
+    
+    setTimeout(() => {
+        msgBox.style.display = 'none';
+    }, 3000);
+}
+
+// Login form
+function showLogin() {
+    app.innerHTML = `
+        <div id="message-box"></div>
+        <h1>WELCOME TO DIGITAL BOOKNEST</h1>
+        <h2>Login</h2>
+        <input type="text" id="login-username" placeholder="Username" required><br>
+        <input type="password" id="login-password" placeholder="Password" required><br>
+        <button onclick="login()">Login</button><br>
+        <p>Don't have an account? <a href="#" onclick="showRegister()">Register</a></p>
+    `;
+}
+
+// Registration form
+function showRegister() {
+    app.innerHTML = `
+        <div id="message-box"></div>
+        <h1>WELCOME TO DIGITAL BOOKNEST</h1>
+        <h2>Register</h2>
+        <input type="text" id="reg-name" placeholder="Full Name" required><br>
+        <input type="email" id="reg-email" placeholder="Email" required><br>
+        <input type="text" id="reg-username" placeholder="Username" required><br>
+        <input type="password" id="reg-password" placeholder="Password" required><br>
+        <button onclick="register()">Register</button>
+        <button onclick="showLogin()">Cancel</button>
+    `;
+}
+
+// Login function
+function login() {
+    const username = document.getElementById('login-username').value.trim();
+    const password = document.getElementById('login-password').value.trim();
+
+    // Get users from localStorage
+    let users = JSON.parse(localStorage.getItem('users')) || [];
+
+    // Check if user exists
+    const user = users.find(u => u.username === username && u.password === password);
+
+    if(user) {
+        showMessage('Login successful!', 'success');
+        setTimeout(() => { window.location.href = "home.html"; }, 1000);
+    } else {
+        showMessage('Invalid username or password.', 'error');
+    }
+}
+
+// Register function
+function register() {
+    const name = document.getElementById('reg-name').value.trim();
+    const email = document.getElementById('reg-email').value.trim();
+    const username = document.getElementById('reg-username').value.trim();
+    const password = document.getElementById('reg-password').value.trim();
+
+    if(name && email && username && password) {
+        // Get users from localStorage
+        let users = JSON.parse(localStorage.getItem('users')) || [];
+
+        // Check if username already exists
+        const exists = users.find(u => u.username === username);
+        if(exists) {
+            showMessage('Username already taken. Try another.', 'error');
+            return;
+        }
+
+        // Save new user
+        users.push({ name, email, username, password });
+        localStorage.setItem('users', JSON.stringify(users));
+
+        showMessage('Registration successful! Please login.', 'success');
+        setTimeout(showLogin, 1000);
+    } else {
+        showMessage('Please fill in all fields.', 'error');
+    }
+}
+</script>
+
+</body>
+</html>

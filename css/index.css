@@ -1,0 +1,174 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body, html {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: url("css/logo/image.png") no-repeat center center fixed;
+  background-size: cover;
+  color: #fff;
+}
+
+/* Dark overlay for readability */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(10,10,10,0.7);
+  z-index: -1;
+}
+
+/* Login/Register container */
+#app {
+  background: rgba(26,26,26,0.85);
+  padding: 40px 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,191,255,0.3);
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+  color: #fff;
+}
+
+/* Message Box */
+#message-box {
+  margin-bottom: 15px;
+  padding: 10px 15px;
+  border-radius: 6px;
+  font-weight: bold;
+  display: none;
+  width: 90%;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+#message-box.success {
+  background-color: #00bfff;
+  color: #fff;
+}
+
+#message-box.error {
+  background-color: #ff4c4c;
+  color: #fff;
+}
+
+/* Headings */
+#app h1, #app h2 {
+  margin-bottom: 20px;
+  color: #00bfff;
+  text-shadow: 2px 2px 6px rgba(0,0,0,0.8);
+}
+
+/* Inputs */
+#app input {
+  width: 90%;
+  padding: 10px;
+  margin: 10px 0;
+  border: none;
+  border-radius: 6px;
+}
+
+/* Buttons */
+#app button {
+  padding: 10px 20px;
+  margin: 10px 5px;
+  border: none;
+  border-radius: 6px;
+  background-color: #00bfff;
+  color: #ffffff;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+#app button:hover {
+  background-color: #1a047c;
+}
+
+/* Links */
+#app a {
+  color: #f8e807;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+#app a:hover {
+  color: #ffffff;
+}
+ 
+
+/* Base styles */
+body {
+    background: #0d0d0d;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 50px;
+}
+
+/* Message box styles */
+#message-box {
+    margin-bottom: 20px;
+    padding: 10px;
+    border-radius: 6px;
+    display: none;
+}
+.success {
+    background: #2ecc71;
+    color: white;
+}
+.error {
+    background: #e74c3c;
+    color: white;
+}
+
+/* Input and button styling with glowing lightning borders */
+input, button {
+    margin: 10px;
+    padding: 12px;
+    width: 250px;
+    border: none;
+    outline: none;
+    color: #fff;
+    background: #111;
+    font-size: 16px;
+    border-radius: 6px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Neon lightning border effect */
+input:focus, button:hover {
+    animation: lightning 1.5s infinite alternate;
+    background: #000;
+    cursor: pointer;
+}
+
+/* Lightning glow keyframes */
+@keyframes lightning {
+    0% {
+        box-shadow: 0 0 5px #00f, 0 0 10px #00f, 0 0 20px #0ff, 0 0 40px #0ff;
+        border: 2px solid #00f;
+    }
+    50% {
+        box-shadow: 0 0 10px #0ff, 0 0 20px #0ff, 0 0 40px #00f, 0 0 60px #0ff;
+        border: 2px solid #0ff;
+    }
+    100% {
+        box-shadow: 0 0 20px #0ff, 0 0 40px #00f, 0 0 60px #0ff, 0 0 80px #0ff;
+        border: 2px solid #00f;
+    }
+}

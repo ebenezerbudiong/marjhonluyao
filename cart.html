@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your Cart</title>
+  <link rel="stylesheet" href="css/cart.css" />
+</head>
+<body>
+
+  <h1>Your Cart</h1>
+  <div id="cartItems"></div>
+
+  <!-- Back Button -->
+  <div class="back-container">
+    <button id="backBtn">⬅ Back</button>
+  </div>
+
+  <script>
+    const cartItemsDiv = document.getElementById('cartItems');
+
+    // Handle Back Button
+    const backBtn = document.getElementById('backBtn');
+    backBtn.onclick = () => {
+      if (document.referrer) {
+        window.history.back();
+      } else {
+        window.location.href = 'products.html';
+      }
+    };
+
+    function loadCart() {
+      const cart = JSON.parse(localStorage.getItem('cart')) || [];
+      cartItemsDiv.innerHTML = '';
+
+      if (cart.length === 0) {
+        cartItemsDiv.innerHTML = '<p>Your cart is empty.</p>';
+        return;
+      }
+
+      const list = document.createElement('ul');
+
+      cart.forEach((item, index) => {
+        const li = document.createElement('li');
+        li.className = 'cart-item';
+
+        const title = document.createElement('span');
+        title.className = 'title';
+        title.textContent = `${item.title} - $${item.price}`;
+
+        const actions = document.createElement('div');
+        actions.className = 'actions';
+
+        // Book Now button
+        const bookBtn = document.createElement('button');
+        bookBtn.className = 'book';
+        bookBtn.textContent = 'Book Now';
+        bookBtn.onclick = () => {
+          window.location.href = 'reservation-form.html';
+        };
+
+        // Remove button
+        const removeBtn = document.createElement('button');
+        removeBtn.className = 'remove';
+        removeBtn.textContent = 'Remove';
+        removeBtn.onclick = () => {
+          cart.splice(index, 1);
+          localStorage.setItem('cart', JSON.stringify(cart));
+          loadCart();
+        };
+
+        actions.appendChild(bookBtn);
+        actions.appendChild(removeBtn);
+
+        li.appendChild(title);
+        li.appendChild(actions);
+        list.appendChild(li);
+      });
+
+      cartItemsDiv.appendChild(list);
+    }
+
+    loadCart();
+  </script>
+
+</body>
+</html>
